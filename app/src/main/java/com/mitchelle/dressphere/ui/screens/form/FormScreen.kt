@@ -53,7 +53,7 @@ fun FormScreen(navController: NavController) {
     ) {
 
         // 🌊 Lottie animation (wave-like floating effect)
-        val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.mishy))
+        val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.tide))
         val progress by animateLottieCompositionAsState(composition)
         LottieAnimation(
             composition = composition,
@@ -68,9 +68,9 @@ fun FormScreen(navController: NavController) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(700.dp),
-            shape = RoundedCornerShape(topStart = 50.dp, topEnd = 50.dp),
+            shape = RoundedCornerShape(topStart = 80.dp, topEnd = 80.dp),
             colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.95f)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,

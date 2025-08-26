@@ -9,6 +9,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
@@ -97,11 +98,7 @@ fun ItemScreen(navController: NavController) {
                 navigationIconContentColor = Color.White,
                 actionIconContentColor = Color.White
             ),
-            navigationIcon = {
-                IconButton(onClick = {}) {
-                    Icon(imageVector = Icons.Default.Menu, contentDescription = "menu")
-                }
-            },
+
             actions = {
                 IconButton(onClick = {
                     navController.navigate(ROUT_CART)
@@ -111,7 +108,7 @@ fun ItemScreen(navController: NavController) {
                 IconButton(onClick = {
                     navController.navigate(ROUT_CATEGORY)
                 }) {
-                    Icon(imageVector = Icons.Default.ArrowForward, contentDescription = "forward")
+                    Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "forward")
                 }
             }
         )

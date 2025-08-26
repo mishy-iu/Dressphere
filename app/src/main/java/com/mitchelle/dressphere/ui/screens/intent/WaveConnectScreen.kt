@@ -29,7 +29,9 @@ import androidx.core.net.toUri
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.mitchelle.dressphere.R
+import com.mitchelle.dressphere.navigation.ROUT_HOME
 import com.mitchelle.dressphere.navigation.ROUT_ITEM
+import com.mitchelle.dressphere.navigation.ROUT_PROFILE
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,22 +61,32 @@ fun IntentScreen(navController: NavController) {
                     icon = { Icon(Icons.Default.Home, contentDescription = "Home") },
                     label = { Text("Home") },
                     selected = selectedIndex == 0,
-                    onClick = { selectedIndex = 0 }
+                    onClick = {
+                        selectedIndex = 0
+                        navController.navigate(ROUT_HOME) {
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 )
-                NavigationBarItem(
-                    icon = { Icon(Icons.Default.Favorite, contentDescription = "Favorites") },
-                    label = { Text("Favorites") },
-                    selected = selectedIndex == 1,
-                    onClick = { selectedIndex = 1 }
-                )
+
                 NavigationBarItem(
                     icon = { Icon(Icons.Default.Person, contentDescription = "Profile") },
                     label = { Text("Profile") },
-                    selected = selectedIndex == 2,
-                    onClick = { selectedIndex = 2 }
+                    selected = selectedIndex == 1,
+                    onClick = {
+                        selectedIndex = 1
+                        navController.navigate(ROUT_PROFILE) {
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 )
             }
         },
+
 
         floatingActionButton = {
             FloatingActionButton(

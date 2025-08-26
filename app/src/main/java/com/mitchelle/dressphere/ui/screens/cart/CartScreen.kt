@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,6 +24,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.mitchelle.dressphere.navigation.ROUT_CART
+import com.mitchelle.dressphere.navigation.ROUT_CATEGORY
+import com.mitchelle.dressphere.navigation.ROUT_ITEM
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,8 +55,19 @@ fun CartScreen(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color(0xFF00416A),
-                    titleContentColor = Color.White
-                )
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White,
+                    actionIconContentColor = Color.White
+                ),
+                actions = {
+
+                    IconButton(onClick = {
+                        navController.navigate(ROUT_ITEM)
+                    }) {
+                        Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "forward")
+                    }
+                }
+
             )
         },
         bottomBar = {

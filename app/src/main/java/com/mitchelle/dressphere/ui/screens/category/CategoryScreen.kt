@@ -5,6 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Share
@@ -55,14 +57,7 @@ fun CategoryScreen(navController: NavController) {
                 navigationIconContentColor = Color.White,
                 actionIconContentColor = Color.White
             ),
-            navigationIcon = {
-                IconButton(onClick = {}) {
-                    Icon(
-                        imageVector = Icons.Default.Favorite,
-                        contentDescription = "fave"
-                    )
-                }
-            },
+
             actions = {
                 IconButton(onClick = {
                     navController.navigate(ROUT_INTENT)
@@ -73,9 +68,11 @@ fun CategoryScreen(navController: NavController) {
                     )
                 }
 
-                IconButton(onClick = {}) {
+                IconButton(onClick = {
+                    navController.navigate(ROUT_DETAIL)
+                }) {
                     Icon(
-                        imageVector = Icons.Default.Info,
+                        imageVector = Icons.Default.ArrowBack,
                         contentDescription = "info"
                     )
                 }

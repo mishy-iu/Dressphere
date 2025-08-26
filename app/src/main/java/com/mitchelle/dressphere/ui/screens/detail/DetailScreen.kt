@@ -21,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.mitchelle.dressphere.R
 import com.mitchelle.dressphere.navigation.*
@@ -61,7 +62,7 @@ fun DetailScreen(navController: NavController) {
                         Icon(
                             imageVector = Icons.Default.ShoppingCart,
                             contentDescription = "Cart",
-                            tint = Color(0xFFFFD700) // golden cart for emphasis
+                            tint = Color(0xFFFFD700) // golden cart
                         )
                     }
                 }
@@ -70,31 +71,39 @@ fun DetailScreen(navController: NavController) {
 
         // 🌊 Bottom Bar
         bottomBar = {
-            NavigationBar(
-                containerColor = Color(0xFF0288D1)
-            ) {
+            val navBackStackEntry by navController.currentBackStackEntryAsState()
+            val currentRoute = navBackStackEntry?.destination?.route
+
+            NavigationBar(containerColor = Color(0xFF0288D1)) {
                 NavigationBarItem(
                     icon = { Icon(Icons.Default.Home, contentDescription = "Home") },
                     label = { Text("Home") },
-                    selected = selectedIndex == 0,
+                    selected = currentRoute == ROUT_HOME,
                     onClick = {
-                        selectedIndex = 0
-                        navController.navigate(ROUT_HOME)
+                        navController.navigate(ROUT_HOME) {
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
                 NavigationBarItem(
                     icon = { Icon(Icons.Default.Person, contentDescription = "Profile") },
                     label = { Text("Profile") },
-                    selected = selectedIndex == 1,
+                    selected = currentRoute == ROUT_PROFILE,
                     onClick = {
-                        selectedIndex = 1
-                        navController.navigate(ROUT_LOGIN)
+                        navController.navigate(ROUT_PROFILE) {
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }
         },
 
-        // 🌊 Floating Action
+
+                // 🌊 Floating Action
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { navController.navigate(ROUT_CATEGORY) },
@@ -132,7 +141,7 @@ fun DetailScreen(navController: NavController) {
                     leadingIcon = {
                         Icon(Icons.Default.Search, contentDescription = "Search", tint = Color(0xFF0288D1))
                     },
-                    placeholder = { Text("Search beachwear, categories...") },
+                    placeholder = { Text("Search....") },
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = Color(0xFF4DD0E1),
                         focusedBorderColor = Color(0xFF0288D1)
@@ -177,11 +186,11 @@ fun DetailScreen(navController: NavController) {
                         .padding(start = 20.dp)
                         .horizontalScroll(rememberScrollState())
                 ) {
-                    ProductCard("Oceanic Jeweleries", "KES.700", R.drawable.beachjewel)
+                    ProductCard("Oceanic Jeweleries", "KES.700", R.drawable.beachjewel, navController)
                     Spacer(modifier = Modifier.width(16.dp))
-                    ProductCard("Beach Hats", "KES.999", R.drawable.hats)
+                    ProductCard("Beach Hats", "KES.999", R.drawable.hats, navController)
                     Spacer(modifier = Modifier.width(16.dp))
-                    ProductCard("Suit for Kids", "KES.1200", R.drawable.suitkid3)
+                    ProductCard("Suit for Kids", "KES.1200", R.drawable.suitkid3, navController)
                 }
             }
         }
@@ -203,9 +212,11 @@ fun CategoryButton(name: String) {
 }
 
 @Composable
-fun ProductCard(title: String, price: String, imageRes: Int) {
+fun ProductCard(title: String, price: String, imageRes: Int, navController: NavController) {
     Card(
-        onClick = {},
+        onClick = {
+            navController.navigate(ROUT_ITEM)
+        },
         modifier = Modifier
             .width(200.dp)
             .height(250.dp),

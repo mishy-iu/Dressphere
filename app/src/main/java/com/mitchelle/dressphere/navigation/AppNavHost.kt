@@ -3,6 +3,7 @@ package com.mitchelle.dressphere.navigation
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -22,6 +23,7 @@ import com.mitchelle.dressphere.ui.screens.cart.CartViewModel
 import com.mitchelle.dressphere.ui.screens.category.CategoryScreen
 import com.mitchelle.dressphere.ui.screens.checkout.CheckoutScreen
 import com.mitchelle.dressphere.ui.screens.detail.DetailScreen
+
 import com.mitchelle.dressphere.ui.screens.form.FormScreen
 import com.mitchelle.dressphere.ui.screens.home.HomeScreen
 import com.mitchelle.dressphere.ui.screens.intent.IntentScreen
@@ -29,6 +31,7 @@ import com.mitchelle.dressphere.ui.screens.item.ItemScreen
 import com.mitchelle.dressphere.ui.screens.product.AddProductScreen
 import com.mitchelle.dressphere.ui.screens.product.EditProductScreen
 import com.mitchelle.dressphere.ui.screens.product.ProductListScreen
+import com.mitchelle.dressphere.ui.screens.profile.ProfileScreen
 
 import com.mitchelle.dressphere.ui.screens.splash.SplashScreen
 import com.mitchelle.dressphere.viewmodel.AuthViewModel
@@ -75,6 +78,14 @@ fun AppNavHost(
             FormScreen(navController)
         }
 
+        composable(ROUT_PROFILE) {
+            ProfileScreen(navController)
+        }
+
+
+
+        //cart
+
         composable(ROUT_CART) {
             val cartViewModel: CartViewModel = viewModel()
             CartScreen(viewModel = cartViewModel, navController = navController)
@@ -104,6 +115,7 @@ fun AppNavHost(
         //AUTHENTICATION
 
         // Initialize Room Database and Repository for Authentication
+
         val appDatabase = UserDatabase.getDatabase(context)
         val authRepository = UserRepository(appDatabase.userDao())
         val authViewModel: AuthViewModel = AuthViewModel(authRepository)
@@ -123,6 +135,7 @@ fun AppNavHost(
             }
         }
         //end of authentication
+
 
         //PRODUCTS
 

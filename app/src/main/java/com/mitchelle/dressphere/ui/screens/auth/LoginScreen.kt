@@ -199,32 +199,6 @@ fun LoginScreen(
             // OR Divider
             Text("or", color = Color.DarkGray, fontSize = 14.sp)
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Google Login Button (Placeholder)
-            Button(
-                onClick = {
-                    Toast.makeText(context, "Google Login coming soon!", Toast.LENGTH_SHORT).show()
-                    // TODO: Integrate Google Sign-In (Firebase/Auth)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.White
-                ),
-                shape = RoundedCornerShape(12.dp),
-                elevation = ButtonDefaults.buttonElevation(4.dp)
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.google_logo),
-                    contentDescription = null,
-                    tint = Color.Unspecified,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Continue with Google", color = Color.Black)
-            }
 
             Spacer(modifier = Modifier.height(24.dp))
 

@@ -11,6 +11,8 @@ const val ROUT_FORM = "form"
 
 const val ROUT_CART = "cart"
 const val ROUT_CHECKOUT = "checkout"
+const val ROUT_PROFILE = "profile"
+
 
 
 

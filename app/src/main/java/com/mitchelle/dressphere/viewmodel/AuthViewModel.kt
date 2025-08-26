@@ -7,6 +7,8 @@ import com.mitchelle.dressphere.repository.UserRepository
 import kotlinx.coroutines.launch
 
 class AuthViewModel(private val repository: UserRepository) : ViewModel() {
+
+
     var loggedInUser: ((User?) -> Unit)? = null
 
     fun registerUser(user: User) {

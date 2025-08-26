@@ -11,5 +11,3 @@ data class Product(
     val phone: String,
     val imagePath: String
 )
-
-

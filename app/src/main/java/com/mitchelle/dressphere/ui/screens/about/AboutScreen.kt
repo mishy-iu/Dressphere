@@ -91,7 +91,7 @@ fun AboutScreen(navController: NavController){
             Image(
                 painter = painterResource(R.drawable.shop3),
                 contentDescription = "",
-                modifier = Modifier.size(70.dp)
+                modifier = Modifier.size(90.dp)
 
             )
 

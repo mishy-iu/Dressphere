@@ -2,6 +2,8 @@ package com.mitchelle.dressphere.ui.screens.checkout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -71,6 +73,15 @@ fun CheckoutScreen(viewModel: CartViewModel? = null, navController: NavControlle
                         fontSize = 22.sp,
                         color = Color.White
                     )
+                },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack(route = "cart", inclusive = false) }) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Back",
+                            tint = Color.White
+                        )
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color(0xFF40E0D0), // turquoise
