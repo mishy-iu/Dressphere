@@ -49,7 +49,7 @@ fun SplashScreen(navController: NavController) {
         verticalArrangement = Arrangement.Center
     ) {
         // Lottie Animation
-        val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.cabin))
+        val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.designer))
         val progress by animateLottieCompositionAsState(composition)
         LottieAnimation(
             composition,

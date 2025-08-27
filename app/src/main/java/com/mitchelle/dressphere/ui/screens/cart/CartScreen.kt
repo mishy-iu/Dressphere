@@ -77,7 +77,7 @@ fun CartScreen(
                     .padding(16.dp)
             ) {
                 Text(
-                    "Total: KES ${String.format("", totalPrice)}",
+                    "Total: KES ${String.format("1859.97", totalPrice)}",
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 22.sp

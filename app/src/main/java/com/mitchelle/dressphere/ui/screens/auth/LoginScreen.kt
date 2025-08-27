@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.mitchelle.dressphere.R
+import com.mitchelle.dressphere.navigation.ROUT_FORM
 import com.mitchelle.dressphere.navigation.ROUT_HOME
 import com.mitchelle.dressphere.navigation.ROUT_REGISTER
 import com.mitchelle.dressphere.viewmodel.AuthViewModel
@@ -198,6 +199,39 @@ fun LoginScreen(
 
             // OR Divider
             Text("or", color = Color.DarkGray, fontSize = 14.sp)
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Sign Up Button
+            Box(
+                modifier = Modifier
+                    .scale(scale.value)
+                    .fillMaxWidth()
+                    .height(50.dp)
+                    .background(
+                        brush = Brush.horizontalGradient(
+                            listOf(Color(0xFF00FFAE), Color(0xFF00C6FF)) // reversed gradient for distinction
+                        ),
+                        shape = RoundedCornerShape(14.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Button(
+                    onClick = { navController.navigate(ROUT_FORM) },
+                    modifier = Modifier.fillMaxSize(),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+                    shape = RoundedCornerShape(14.dp),
+                    elevation = ButtonDefaults.buttonElevation(0.dp)
+                ) {
+                    Text(
+                        "Sign Up",
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 16.sp
+                    )
+                }
+            }
+
 
 
             Spacer(modifier = Modifier.height(24.dp))

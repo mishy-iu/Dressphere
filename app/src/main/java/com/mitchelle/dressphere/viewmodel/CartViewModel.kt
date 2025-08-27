@@ -18,13 +18,13 @@ data class CartItem(
 class CartViewModel : ViewModel() {
     private val _cartItems = MutableStateFlow(
         listOf(
-            CartItem("1", "Swimsuit", 2, 29.99, R.drawable.suitgirl1),
-            CartItem("2", "Beach Hat", 1, 14.99, R.drawable.hat1)
+            CartItem("1", "Swimsuit", 2, 699.99, R.drawable.suitgirl1),
+            CartItem("2", "Beach Hat", 1, 459.99, R.drawable.hat1)
         )
     )
     val cartItems: StateFlow<List<CartItem>> = _cartItems
 
-    private val _totalPrice = MutableStateFlow(2 * 29.99 + 14.99)
+    private val _totalPrice = MutableStateFlow(2 * 699.99 + 459.99)
     val totalPrice: StateFlow<Double> = _totalPrice
 
 
